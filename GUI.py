@@ -43,6 +43,7 @@ try:
         FFMPEG_CRF_VALUE,
         FFMPEG_PRESET,
         FFMPEG_VIDEO_CODEC,
+        _ensure_runtime_imports,
         apply_frame_rotation,
         detect_engine_version_tag,
         normalize_input_video_path,
@@ -752,6 +753,11 @@ class App:
             self.output_queue.put(f"⚠️ [WARNING] Startup check failed: {e}")
         finally:
             self._startup_done.set()
+        # Pre-load torch, torchvision, scipy, and ultralytics while the user picks a video
+        try:
+            _ensure_runtime_imports(silent=True)
+        except Exception:
+            pass
 
     def _selected_engine_profile(self):
         return ENGINE_BY_LABEL.get(self.engine_var.get(), ENGINE_OPTIONS[0][1:])
