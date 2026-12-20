@@ -38,6 +38,7 @@ try:
         DEFAULT_MODEL_PATH,
         DEFAULT_OUTPUT_VIDEO_PATH_MARKER,
         DEFAULT_ROI_OVERLAY_OPACITY,
+        DEFAULT_ROI_SHOW_OVERLAY,
         DEFAULT_TRACKER_CONFIG,
         DEFAULT_V5_PROFILE,
         FFMPEG_CRF_VALUE,
@@ -239,7 +240,7 @@ class App:
         self.roi_y_var = tk.StringVar(value="0.0")
         self.roi_w_var = tk.StringVar(value="1.0")
         self.roi_h_var = tk.StringVar(value="1.0")
-        self.roi_show_overlay_var = tk.BooleanVar(value=True)
+        self.roi_show_overlay_var = tk.BooleanVar(value=DEFAULT_ROI_SHOW_OVERLAY)
         self.roi_overlay_opacity_var = tk.StringVar(value=str(DEFAULT_ROI_OVERLAY_OPACITY))
         self.preview_enabled_var = tk.BooleanVar(value=True)
         self.use_gpu_var = tk.BooleanVar(value=True)
